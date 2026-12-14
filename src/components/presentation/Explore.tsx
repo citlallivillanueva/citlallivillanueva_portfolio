@@ -62,9 +62,9 @@ const TileBody = ({ tile }: { tile: Tile }) => (
 );
 
 const Explore = () => (
-  <section id="explore" className="py-32 md:py-40 bg-background">
+  <section id="explore" className="py-20 md:py-28 bg-background">
     <div className="px-8 md:px-16 lg:px-32 max-w-7xl mx-auto">
-      <div className="mb-24">
+      <div className="mb-12 md:mb-16">
         <h2 className="font-serif text-6xl md:text-8xl font-light tracking-tight text-foreground mb-4">Explore</h2>
         <div className="w-20 h-px bg-border mt-8" />
       </div>

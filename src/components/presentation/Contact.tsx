@@ -1,96 +1,67 @@
 import { Linkedin, Instagram } from "lucide-react";
 
+const details = [
+  { label: "Email", value: "citlallivillanuevav@gmail.com", href: "mailto:citlallivillanuevav@gmail.com" },
+  { label: "Phone", value: "(917) 774-3102", href: "tel:+19177743102" },
+  { label: "Location", value: "New York, NY" },
+];
+
 const Contact = () => {
   return (
-    <section id="contact" className="min-h-screen py-32 md:py-40 bg-background">
+    <section id="contact" className="py-20 md:py-28 bg-background">
       <div className="px-8 md:px-16 lg:px-32 max-w-7xl mx-auto">
-        <div className="mb-24">
+        <div className="mb-12 md:mb-16">
           <h2 className="font-serif text-6xl md:text-8xl font-light tracking-tight text-foreground mb-4">
             Contact
           </h2>
           <div className="w-20 h-px bg-border mt-8" />
         </div>
 
-        <div className="grid lg:grid-cols-12 gap-16 lg:gap-24 mb-32">
-          {/* Contact Info */}
-          <div className="lg:col-span-7 space-y-16">
-            <div>
-              <h3 className="font-sans text-xs uppercase tracking-[0.3em] text-muted-foreground mb-6">
-                Email
-              </h3>
-              <a 
-                href="mailto:Citlallivillanuevav@gmail.com" 
-                className="font-serif text-4xl md:text-5xl lg:text-6xl font-light hover:text-taupe transition-colors duration-500 block leading-tight"
+        <p className="font-serif text-3xl md:text-4xl font-light leading-tight tracking-tight text-foreground max-w-2xl mb-12">
+          Ready to collaborate? Let’s talk fashion and storytelling.
+        </p>
+
+        <dl className="grid sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr] gap-x-12 gap-y-8 border-t border-border pt-10">
+          {details.map((item) => (
+            <div key={item.label}>
+              <dt className="font-sans text-xs uppercase tracking-[0.3em] text-muted-foreground mb-3">{item.label}</dt>
+              <dd className="font-sans text-base text-foreground break-all sm:break-normal">
+                {item.href ? (
+                  <a href={item.href} className="hover:text-taupe transition-colors duration-500">
+                    {item.value}
+                  </a>
+                ) : (
+                  item.value
+                )}
+              </dd>
+            </div>
+          ))}
+          <div>
+            <dt className="font-sans text-xs uppercase tracking-[0.3em] text-muted-foreground mb-3">Social</dt>
+            <dd className="flex flex-col gap-2 font-sans text-base text-foreground">
+              <a
+                href="https://www.linkedin.com/in/citlalli-villanueva"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 hover:text-taupe transition-colors duration-500"
               >
-                Citlallivillanuevav<wbr/>@gmail.com
+                <Linkedin size={16} strokeWidth={1.5} /> LinkedIn
               </a>
-            </div>
-            
-            <div>
-              <h3 className="font-sans text-xs uppercase tracking-[0.3em] text-muted-foreground mb-6">
-                Phone
-              </h3>
-              <div className="font-serif text-3xl md:text-4xl font-light text-foreground">
-                (917) 774-3102
-              </div>
-            </div>
-            
-            <div>
-              <h3 className="font-sans text-xs uppercase tracking-[0.3em] text-muted-foreground mb-6">
-                Location
-              </h3>
-              <div className="font-serif text-3xl md:text-4xl font-light text-foreground">
-                New York, NY
-              </div>
-            </div>
-
-            <div>
-              <h3 className="font-sans text-xs uppercase tracking-[0.3em] text-muted-foreground mb-6">
-                Social
-              </h3>
-              <div className="flex flex-col gap-4">
-                <a 
-                  href="https://www.linkedin.com/in/citlalli-villanueva" 
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-sans text-lg text-foreground/70 hover:text-foreground transition-colors duration-500 flex items-center gap-3"
-                  aria-label="LinkedIn"
-                >
-                  <Linkedin size={20} strokeWidth={1.5} />
-                  <span>LinkedIn</span>
-                </a>
-                <a 
-                  href="https://instagram.com/knittedbycitlalli" 
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-sans text-lg text-foreground/70 hover:text-foreground transition-colors duration-500 flex items-center gap-3"
-                  aria-label="Instagram"
-                >
-                  <Instagram size={20} strokeWidth={1.5} />
-                  <span>@knittedbycitlalli</span>
-                </a>
-              </div>
-            </div>
+              <a
+                href="https://instagram.com/knittedbycitlalli"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 hover:text-taupe transition-colors duration-500"
+              >
+                <Instagram size={16} strokeWidth={1.5} /> @knittedbycitlalli
+              </a>
+            </dd>
           </div>
+        </dl>
 
-          {/* Call to Action */}
-          <div className="lg:col-span-5 flex items-start lg:items-center">
-            <div className="space-y-6">
-              <h3 className="font-serif text-4xl md:text-5xl font-light leading-tight tracking-tight text-foreground">
-                Ready to collaborate?
-              </h3>
-              <p className="font-sans text-lg text-foreground/60 leading-relaxed font-light">
-                I'm always excited to connect with creative professionals, brands, 
-                and anyone passionate about fashion and storytelling.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Footer */}
-        <div className="pt-16 border-t border-border text-center">
+        <div className="mt-20 pt-10 border-t border-border text-center">
           <div className="font-sans text-xs text-muted-foreground tracking-[0.3em] uppercase">
-            © 2025 Citlalli Villanueva. All Rights Reserved.
+            © {new Date().getFullYear()} Citlalli Villanueva. All Rights Reserved.
           </div>
         </div>
       </div>
