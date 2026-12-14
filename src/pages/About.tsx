@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import aboutPhoto from "@/assets/work/about.jpg";
+import whoIAmPhoto from "@/assets/work/who-i-am.jpg";
+import { contact } from "@/data/projects";
 import usePageTitle from "@/hooks/use-page-title";
 
 const About = () => {
@@ -11,23 +12,38 @@ const About = () => {
         <h1 className="display-xl mt-5">Who I Am</h1>
       </header>
 
-      <section className="grid gap-10 border-t border-line px-page pb-20 pt-10 md:grid-cols-[minmax(0,495px)_1fr] md:gap-6 md:pb-[120px] md:pt-12">
-        <img
-          src={aboutPhoto}
-          alt="Citlalli Villanueva in a long belted brown coat"
-          className="aspect-[3/4] w-full object-cover"
-        />
-        <div className="flex flex-col gap-6 md:pl-9">
+      <section className="grid gap-10 border-t border-line px-page pb-20 pt-10 md:grid-cols-[1fr_minmax(0,560px)] md:gap-16 md:pb-[120px] md:pt-12">
+        <div className="flex flex-col gap-6">
           <p className="font-serif text-[clamp(1.75rem,2.8vw,2.5rem)] font-light italic leading-[1.12]">
             Fashion is a business of many moving parts, and I’ve spent my career learning how to master all of
             them.
           </p>
-          <p className="font-sans text-[17px] leading-normal">
+          <p className="max-w-[62ch] font-sans text-[17px] leading-relaxed md:text-lg">
+            From my roots in Business and Technologies of Fashion at CUNY to the fast-paced energy of NYFW
+            showrooms, I’ve developed a toolkit that blends meticulous styling with strategic marketing and PR.
+            I’m just as comfortable pinning a garment to perfection on-set as I am analyzing engagement metrics
+            for a global campaign.
+          </p>
+          <p className="max-w-[62ch] font-sans text-[17px] leading-relaxed md:text-lg">
             Beyond the hustle of production, I’m a passionate advocate for slow fashion—a love I channel into my
-            knitwear project, @knittedbycitlalli. I’m currently looking for my next full-time challenge in
-            styling, marketing, or event production.
+            knitwear project,{" "}
+            <a
+              href={contact.instagram}
+              target="_blank"
+              rel="noreferrer"
+              className="font-semibold underline-offset-4 hover:text-accent-ink hover:underline"
+            >
+              @knittedbycitlalli
+            </a>
+            . I thrive in environments where creativity meets strategy, and I’m currently looking for my next
+            full-time challenge in styling, marketing, or event production.
           </p>
         </div>
+        <img
+          src={whoIAmPhoto}
+          alt="Portrait of Citlalli Villanueva in a pinstripe blazer"
+          className="aspect-[4/5] w-full object-cover md:row-start-1 md:col-start-2"
+        />
       </section>
 
       <section className="flex flex-col gap-3 border-t border-line px-page pb-20 pt-8 md:flex-row md:items-center md:justify-between md:pb-[120px]">
