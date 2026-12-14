@@ -49,13 +49,23 @@ const Hero = () => {
           Bridging creative vision with strategic foresight. Specializing in Trend Forecasting, Styling, and Brand Strategy. Based in NYC.
         </p>
         
+        <div
+          className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16 opacity-0 animate-fade-in"
+          style={{ animationDelay: '0.7s' }}
+        >
         <Link
           to="/portfolio"
-          className="inline-flex items-center gap-3 mb-16 border border-foreground px-8 py-4 font-sans text-xs tracking-[0.3em] uppercase text-foreground hover:bg-foreground hover:text-background transition-colors duration-500 opacity-0 animate-fade-in"
-          style={{ animationDelay: '0.7s' }}
+          className="inline-flex items-center gap-3 border border-foreground px-8 py-4 font-sans text-xs tracking-[0.3em] uppercase text-foreground hover:bg-foreground hover:text-background transition-colors duration-500"
         >
           View portfolio <ArrowRight size={16} strokeWidth={1.5} />
         </Link>
+        <Link
+          to="/shop"
+          className="inline-flex items-center gap-3 border border-foreground bg-foreground px-8 py-4 font-sans text-xs tracking-[0.3em] uppercase text-background hover:bg-transparent hover:text-foreground transition-colors duration-500"
+        >
+          Shop <ArrowRight size={16} strokeWidth={1.5} />
+        </Link>
+        </div>
 
         <div 
           className="flex items-center justify-center gap-3 text-muted-foreground opacity-0 animate-fade-in"

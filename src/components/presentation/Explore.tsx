@@ -15,8 +15,8 @@ type Tile = {
 };
 
 /**
- * Doors from the presentation into the rest of the site. The shop tile points to
- * Instagram until the shop exists; then give it a `to` route like "/shop".
+ * Doors from the presentation into the rest of the site. The shop tile goes to the
+ * /shop coming-soon page until the real store is built.
  */
 const tiles: Tile[] = [
   {
@@ -34,8 +34,8 @@ const tiles: Tile[] = [
     text: "Hand-knitted pieces made slowly, one at a time. The shop opens soon.",
     image: knitImg,
     alt: "Model in a dotted hand-knitted balaclava sitting on a white bed",
-    cta: "Follow on Instagram",
-    href: "https://instagram.com/knittedbycitlalli",
+    cta: "Visit the shop",
+    to: "/shop",
   },
 ];
 
