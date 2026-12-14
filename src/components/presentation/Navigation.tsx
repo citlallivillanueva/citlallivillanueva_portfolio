@@ -35,6 +35,12 @@ const Navigation = () => {
         >
           Portfolio
         </Link>
+        <Link
+          to="/shop"
+          className="hidden md:inline font-sans text-xs tracking-[0.3em] uppercase hover:text-taupe transition-colors duration-500"
+        >
+          Shop
+        </Link>
         <button 
           onClick={() => setMenuOpen(!menuOpen)}
           className="font-sans text-xs tracking-[0.3em] uppercase hover:text-taupe transition-colors duration-500 flex items-center gap-3"
@@ -72,6 +78,15 @@ const Navigation = () => {
             }}
           >
             Portfolio
+          </Link>
+          <Link
+            to="/shop"
+            className="block font-serif text-6xl md:text-8xl lg:text-9xl font-light italic hover:text-taupe transition-all duration-700 tracking-tight"
+            style={{
+              animation: menuOpen ? `fadeInUp 0.8s ease-out ${(menuItems.length + 1) * 0.15}s both` : 'none'
+            }}
+          >
+            Shop
           </Link>
         </div>
       </div>

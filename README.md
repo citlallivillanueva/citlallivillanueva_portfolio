@@ -5,7 +5,8 @@ Site for citlallivillanueva.com:
 - `/` is the original one-page presentation (v1.0), with a link to the portfolio.
 - `/portfolio` is the portfolio built from the Figma mockup: work grid,
   `/portfolio/work/:slug` for each project, and `/portfolio/about` (About + Contact).
-- A shop for KnittedbyCitlalli is planned later at its own route.
+- `/shop` is a coming-soon page for the KnittedbyCitlalli shop (links to Instagram)
+  until the real store is built.
 
 Stack: Vite, React 18, TypeScript, Tailwind CSS, React Router. Deployed on Vercel
 (`vercel.json` sends every route to `index.html`).
@@ -26,7 +27,7 @@ src/
   assets/work/            project and About photos (JPEG, max 2000px)
   components/presentation/ the v1.0 sections shown at / (Navigation, Hero, Experience, About, Contact)
   components/site/        portfolio Layout, Header (+ mobile menu), NavLinks, Footer, ProjectCard
-  pages/                  Presentation (/), Home (/portfolio), Project, About, NotFound
+  pages/                  Presentation (/), Shop (/shop), Home (/portfolio), Project, About, NotFound
   hooks/use-page-title.ts sets the browser tab title per page
   index.css               base styles, .label/.display-xl, and the .presentation theme scope
 tailwind.config.ts        palette (paper, ink, muted-ink, line, accent) and fonts

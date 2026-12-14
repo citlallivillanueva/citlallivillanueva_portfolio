@@ -5,6 +5,7 @@ import Home from "./pages/Home";
 import Project from "./pages/Project";
 import About from "./pages/About";
 import NotFound from "./pages/NotFound";
+import Shop from "./pages/Shop";
 
 /** Old /work/:slug links (live briefly before /portfolio existed). */
 const LegacyProjectRedirect = () => {
@@ -16,6 +17,7 @@ const App = () => (
   <BrowserRouter>
     <Routes>
       <Route path="/" element={<Presentation />} />
+      <Route path="/shop" element={<Shop />} />
       <Route path="/portfolio" element={<Layout />}>
         <Route index element={<Home />} />
         <Route path="work/:slug" element={<Project />} />
