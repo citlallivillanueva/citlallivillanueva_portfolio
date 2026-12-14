@@ -1,5 +1,6 @@
 import { projects } from "@/data/projects";
 import ProjectCard from "@/components/site/ProjectCard";
+import CursorGallery from "@/components/site/CursorGallery";
 import usePageTitle from "@/hooks/use-page-title";
 
 const Home = () => {
@@ -39,6 +40,8 @@ const Home = () => {
           ))}
         </div>
       </section>
+
+      <CursorGallery />
     </>
   );
 };

@@ -112,3 +112,20 @@
 .animate-reveal-up {
   animation: revealUp 0.9s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
 }
+
+/* Cursor gallery on /portfolio: each photo pops in where the cursor is. */
+@keyframes galleryPop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.cursor-gallery-img {
+  aspect-ratio: 4 / 5;
+  animation: galleryPop 0.35s ease-out both;
+}
