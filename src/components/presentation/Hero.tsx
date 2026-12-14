@@ -50,18 +50,18 @@ const Hero = () => {
         </p>
         
         <div
-          className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16 opacity-0 animate-fade-in"
+          className="flex flex-col items-center justify-center gap-4 mb-16 opacity-0 animate-fade-in"
           style={{ animationDelay: '0.7s' }}
         >
         <Link
           to="/portfolio"
-          className="inline-flex items-center gap-3 border border-foreground px-8 py-4 font-sans text-xs tracking-[0.3em] uppercase text-foreground hover:bg-foreground hover:text-background transition-colors duration-500"
+          className="inline-flex w-64 items-center justify-center gap-3 border border-foreground px-8 py-4 font-sans text-xs tracking-[0.3em] uppercase text-foreground hover:bg-foreground hover:text-background transition-colors duration-500"
         >
           View portfolio <ArrowRight size={16} strokeWidth={1.5} />
         </Link>
         <Link
           to="/shop"
-          className="inline-flex items-center gap-3 border border-foreground bg-foreground px-8 py-4 font-sans text-xs tracking-[0.3em] uppercase text-background hover:bg-transparent hover:text-foreground transition-colors duration-500"
+          className="inline-flex w-64 items-center justify-center gap-3 border border-foreground bg-foreground px-8 py-4 font-sans text-xs tracking-[0.3em] uppercase text-background hover:bg-transparent hover:text-foreground transition-colors duration-500"
         >
           Shop <ArrowRight size={16} strokeWidth={1.5} />
         </Link>
