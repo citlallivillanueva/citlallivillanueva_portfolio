@@ -2,160 +2,69 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
-
 @layer base {
   :root {
-    --background: 30 25% 98%;
-    --foreground: 0 0% 10%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 0 0% 10%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 10%;
-
-    --primary: 0 0% 10%;
-    --primary-foreground: 0 0% 98%;
-
-    --secondary: 30 10% 92%;
-    --secondary-foreground: 0 0% 10%;
-
-    --muted: 30 10% 90%;
-    --muted-foreground: 0 0% 45%;
-
-    --accent: 30 15% 88%;
-    --accent-foreground: 0 0% 10%;
-
-    --taupe: 30 12% 65%;
-    --taupe-foreground: 0 0% 10%;
-    
-    --gold: 40 45% 70%;
-    --gold-foreground: 0 0% 10%;
-
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 30 10% 85%;
-    --input: 30 10% 85%;
-    --ring: 0 0% 10%;
-
+    /* Portfolio palette as HSL for the shadcn/ui tokens. */
+    --background: 43 27% 95%; /* #F7F5F0 paper */
+    --foreground: 0 0% 8%; /* #141414 ink */
+    --card: 43 27% 95%;
+    --card-foreground: 0 0% 8%;
+    --popover: 43 27% 95%;
+    --popover-foreground: 0 0% 8%;
+    --primary: 0 0% 8%;
+    --primary-foreground: 43 27% 95%;
+    --secondary: 36 9% 84%;
+    --secondary-foreground: 0 0% 8%;
+    --muted: 36 9% 84%;
+    --muted-foreground: 36 5% 41%; /* #6E6A64 */
+    --destructive: 10 80% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 36 9% 84%; /* #D9D6D1 line */
+    --input: 36 9% 84%;
+    --ring: 0 0% 8%;
     --radius: 0rem;
-
-    --sidebar-background: 0 0% 100%;
-    --sidebar-foreground: 0 0% 10%;
-    --sidebar-primary: 0 0% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 30 10% 92%;
-    --sidebar-accent-foreground: 0 0% 10%;
-    --sidebar-border: 30 10% 85%;
-    --sidebar-ring: 0 0% 10%;
-
-    /* Custom Design Tokens */
-    --transition-smooth: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-elegant: all 0.8s cubic-bezier(0.25, 0.1, 0.25, 1);
-    --shadow-elegant: 0 2px 20px -5px hsl(0 0% 0% / 0.08);
-    --shadow-hover: 0 8px 30px -5px hsl(0 0% 0% / 0.12);
   }
-}
 
-@layer base {
   * {
     @apply border-border;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    @apply bg-background text-foreground;
-    font-family: 'Inter', sans-serif;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid #c93a1f;
+    outline-offset: 3px;
   }
 }
 
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
+@layer components {
+  /* Small uppercase mono label: (Summary), Role, New York, NY… */
+  .label {
+    @apply font-mono text-xs uppercase tracking-[0.06em] text-muted-ink;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
 
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-20px); }
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
+  /* Huge light serif used for the name and page titles. */
+  .display-xl {
+    @apply font-serif font-light leading-[0.9] tracking-[-0.03em] text-ink;
+    font-size: clamp(3.75rem, 14.2vw, 13.75rem);
   }
 }
 
-@keyframes marquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-@keyframes revealUp {
-  from {
-    opacity: 0;
-    transform: translateY(60px);
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
-}
-
-@keyframes scaleIn {
-  from {
-    opacity: 0;
-    transform: scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes parallax {
-  to {
-    transform: translateY(-20px);
-  }
-}
-
-.animate-fade-in {
-  animation: fadeInUp 0.8s ease-out forwards;
-}
-
-.animate-float {
-  animation: float 2s ease-in-out infinite;
-}
-
-.animate-marquee {
-  animation: marquee 30s linear infinite;
-}
-
-.animate-reveal-up {
-  animation: revealUp 0.9s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
-}
-
-.animate-scale-in {
-  animation: scaleIn 0.8s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
-}
-
-.hover-lift {
-  transition: transform 0.6s cubic-bezier(0.25, 0.1, 0.25, 1);
-}
-
-.hover-lift:hover {
-  transform: translateY(-8px);
 }

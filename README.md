@@ -1,73 +1,36 @@
-# Welcome to your Lovable project
+# Citlalli Villanueva — Portfolio
 
-## Project info
+Portfolio site for citlallivillanueva.com, built from the Figma mockup
+(Home/Work, one page per project, About + Contact).
 
-**URL**: https://lovable.dev/projects/436355d7-a743-4400-8daa-829f647a0647
+Stack: Vite, React 18, TypeScript, Tailwind CSS, React Router. The project is
+connected to Lovable, so pushes here show up there and Lovable can still deploy it.
 
-## How can I edit this code?
-
-There are several ways of editing your application.
-
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/436355d7-a743-4400-8daa-829f647a0647) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+## Run it
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+npm install
+npm run dev      # http://localhost:8080
+npm run build    # production build in dist/
 ```
 
-**Edit a file directly in GitHub**
+## Where things are
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+```
+src/
+  data/projects.ts        the 4 projects: text, meta, cover and gallery images
+  assets/work/            project and About photos (JPEG, max 2000px)
+  components/site/        Layout, Header (+ mobile menu), NavLinks, Footer, ProjectCard
+  pages/                  Home (/), Project (/work/:slug), About (/about), NotFound
+  hooks/use-page-title.ts sets the browser tab title per page
+  index.css               base styles, .label and .display-xl text styles
+tailwind.config.ts        palette (paper, ink, muted-ink, line, accent) and fonts
+```
 
-**Use GitHub Codespaces**
+To add a project, add its photos to `src/assets/work/` and a new entry to
+`src/data/projects.ts`. The home grid, its page and the "Next project" link update
+on their own.
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/436355d7-a743-4400-8daa-829f647a0647) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+Fonts: Cormorant Garamond (titles), Archivo (text), IBM Plex Mono (labels).
+Accent `#E8492B` is for large marks; small text uses `accent-ink` `#C93A1F`
+so it passes WCAG AA contrast on the paper background.

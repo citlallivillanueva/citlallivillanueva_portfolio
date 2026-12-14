@@ -14,10 +14,20 @@ export default {
     },
     extend: {
       fontFamily: {
-        serif: ['Cormorant Garamond', 'serif'],
-        sans: ['Inter', 'sans-serif'],
+        serif: ['"Cormorant Garamond"', "Georgia", "serif"],
+        sans: ["Archivo", "system-ui", "sans-serif"],
+        mono: ['"IBM Plex Mono"', "ui-monospace", "monospace"],
+      },
+      spacing: {
+        // Page gutter: 20px on phones, growing to 48px at 1440px wide.
+        page: "clamp(1.25rem, 3.33vw, 3rem)",
       },
       colors: {
+        // Portfolio palette (Figma mockup). Contrast on paper: ink 16.9:1, muted-ink 4.9:1, accent-ink 4.7:1.
+        paper: "#F7F5F0",
+        ink: "#141414",
+        "muted-ink": "#6E6A64",
+        line: "#D9D6D1",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -40,8 +50,10 @@ export default {
           foreground: "hsl(var(--muted-foreground))",
         },
         accent: {
-          DEFAULT: "hsl(var(--accent))",
-          foreground: "hsl(var(--accent-foreground))",
+          // #E8492B is for large marks only (3.6:1); small text uses accent-ink.
+          DEFAULT: "#E8492B",
+          ink: "#C93A1F",
+          foreground: "#FFFFFF",
         },
         taupe: {
           DEFAULT: "hsl(var(--taupe))",
