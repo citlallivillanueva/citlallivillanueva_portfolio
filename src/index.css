@@ -129,3 +129,17 @@
   aspect-ratio: 4 / 5;
   animation: galleryPop 0.35s ease-out both;
 }
+
+/* Project pages: endless marquee title (two copies side by side scroll by half). */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee 28s linear infinite;
+}
