@@ -1,29 +1,12 @@
-import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ChevronDown } from "lucide-react";
 
+// No scroll fade: like the rest of the page, the hero simply scrolls under the nav bar.
 const Hero = () => {
-  const heroRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      if (heroRef.current) {
-        const scrolled = window.scrollY;
-        const hero = heroRef.current;
-        const opacity = Math.max(0, 1 - scrolled / 600);
-        hero.style.opacity = opacity.toString();
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
   return (
-    <section 
-      id="hero" 
+    <section
+      id="hero"
       className="min-h-screen flex items-center justify-center relative overflow-hidden bg-background pt-32 pb-16 md:pt-36"
-      ref={heroRef}
     >
       <div className="text-center z-10 px-8 max-w-7xl mx-auto">
         <div className="mb-16 space-y-4">
