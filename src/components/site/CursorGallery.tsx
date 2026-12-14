@@ -7,6 +7,8 @@ type Spawn = Photo & { id: number; x: number; y: number };
 
 /** Distance in px the cursor travels before the next photo appears. */
 const STEP = 90;
+/** Minimum time in ms between two photos, so fast mouse moves don't flood the box. */
+const MIN_GAP_MS = 220;
 /** How many photos stay on screen at once. */
 const MAX_VISIBLE = 7;
 /** Interval for the automatic slideshow on touch screens. */
@@ -35,6 +37,7 @@ const CursorGallery = () => {
   const area = useRef<HTMLDivElement>(null);
   const next = useRef(0);
   const last = useRef<{ x: number; y: number } | null>(null);
+  const lastTime = useRef(0);
   const [trail, setTrail] = useState<Spawn[]>([]);
   const [touch, setTouch] = useState(false);
 
@@ -76,8 +79,10 @@ const CursorGallery = () => {
   const onMove = (e: PointerEvent<HTMLDivElement>) => {
     if (e.pointerType === "touch") return;
     const p = position(e);
-    if (!last.current || Math.hypot(p.x - last.current.x, p.y - last.current.y) > STEP) {
+    const far = !last.current || Math.hypot(p.x - last.current.x, p.y - last.current.y) > STEP;
+    if (far && e.timeStamp - lastTime.current >= MIN_GAP_MS) {
       last.current = p;
+      lastTime.current = e.timeStamp;
       spawn(p.x, p.y);
     }
   };
