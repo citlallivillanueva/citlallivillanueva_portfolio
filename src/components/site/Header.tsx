@@ -18,7 +18,7 @@ const Header = () => {
   return (
     <header className="sticky top-0 z-40 bg-paper/95 backdrop-blur-sm">
       <div className="flex items-center justify-between px-page py-5 md:py-7">
-        <Link to="/" className="font-sans text-[15px] font-semibold text-accent-ink">
+        <Link to="/portfolio" className="font-sans text-[15px] font-semibold text-accent-ink">
           Citlalli Villanueva
         </Link>
 

@@ -4,7 +4,7 @@ import type { Project } from "@/data/projects";
 type ProjectCardProps = { project: Project; index: number };
 
 const ProjectCard = ({ project, index }: ProjectCardProps) => (
-  <Link to={`/work/${project.slug}`} className="group block">
+  <Link to={`/portfolio/work/${project.slug}`} className="group block">
     <div className="relative aspect-[660/860] overflow-hidden bg-line">
       <img
         src={project.cover}

@@ -15,7 +15,7 @@ export default {
     extend: {
       fontFamily: {
         serif: ['"Cormorant Garamond"', "Georgia", "serif"],
-        sans: ["Archivo", "system-ui", "sans-serif"],
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
         mono: ['"IBM Plex Mono"', "ui-monospace", "monospace"],
       },
       spacing: {
@@ -28,6 +28,7 @@ export default {
         ink: "#141414",
         "muted-ink": "#6E6A64",
         line: "#D9D6D1",
+        taupe: "hsl(var(--taupe))",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

@@ -1,10 +1,14 @@
 # Citlalli Villanueva — Portfolio
 
-Portfolio site for citlallivillanueva.com, built from the Figma mockup
-(Home/Work, one page per project, About + Contact).
+Site for citlallivillanueva.com:
 
-Stack: Vite, React 18, TypeScript, Tailwind CSS, React Router. The project is
-connected to Lovable, so pushes here show up there and Lovable can still deploy it.
+- `/` is the original one-page presentation (v1.0), with a link to the portfolio.
+- `/portfolio` is the portfolio built from the Figma mockup: work grid,
+  `/portfolio/work/:slug` for each project, and `/portfolio/about` (About + Contact).
+- A shop for KnittedbyCitlalli is planned later at its own route.
+
+Stack: Vite, React 18, TypeScript, Tailwind CSS, React Router. Deployed on Vercel
+(`vercel.json` sends every route to `index.html`).
 
 ## Run it
 
@@ -20,10 +24,11 @@ npm run build    # production build in dist/
 src/
   data/projects.ts        the 4 projects: text, meta, cover and gallery images
   assets/work/            project and About photos (JPEG, max 2000px)
-  components/site/        Layout, Header (+ mobile menu), NavLinks, Footer, ProjectCard
-  pages/                  Home (/), Project (/work/:slug), About (/about), NotFound
+  components/presentation/ the v1.0 sections shown at / (Navigation, Hero, Experience, About, Contact)
+  components/site/        portfolio Layout, Header (+ mobile menu), NavLinks, Footer, ProjectCard
+  pages/                  Presentation (/), Home (/portfolio), Project, About, NotFound
   hooks/use-page-title.ts sets the browser tab title per page
-  index.css               base styles, .label and .display-xl text styles
+  index.css               base styles, .label/.display-xl, and the .presentation theme scope
 tailwind.config.ts        palette (paper, ink, muted-ink, line, accent) and fonts
 ```
 
