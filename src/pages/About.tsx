@@ -4,11 +4,11 @@ import { contact } from "@/data/projects";
 import usePageTitle from "@/hooks/use-page-title";
 
 const About = () => {
-  usePageTitle("About");
+  usePageTitle("Who I Am");
   return (
     <>
       <header className="px-page pb-12 pt-8 md:pb-16 md:pt-10">
-        <p className="label text-accent-ink">About</p>
+        <p className="label text-accent-ink">Profile</p>
         <h1 className="display-xl mt-5">Who I Am</h1>
       </header>
 

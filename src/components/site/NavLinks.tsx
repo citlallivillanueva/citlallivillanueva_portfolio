@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 const links = [
   { label: "Home", to: "/" },
   { label: "Work", to: "/portfolio#work" },
-  { label: "About", to: "/portfolio/about" },
+  { label: "Who I Am", to: "/portfolio/about" },
   { label: "Contact", to: "/portfolio/about#contact" },
 ];
 
