@@ -5,6 +5,13 @@ import ProjectBlock from "@/components/project/ProjectBlock";
 import usePageTitle from "@/hooks/use-page-title";
 import NotFound from "./NotFound";
 
+/** Link back to the project list on /portfolio. */
+const AllProjects = ({ className }: { className?: string }) => (
+  <Link to="/portfolio#work" className={`label inline-flex items-center gap-2 transition-colors ${className ?? ""}`}>
+    <span aria-hidden="true">←</span> All projects
+  </Link>
+);
+
 const Project = () => {
   const { slug } = useParams();
   const project = getProject(slug);
@@ -31,6 +38,7 @@ const Project = () => {
             className="absolute inset-0 size-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/35 to-black/10" />
+          <AllProjects className="absolute left-0 top-0 z-10 px-page pt-6 text-white/85 hover:text-white" />
           <div className="relative px-page pb-12 pt-32 text-white md:pb-16">
             <p className="label text-white/80">
               Project {pad(index + 1)} / {pad(projects.length)}
@@ -45,7 +53,8 @@ const Project = () => {
         </header>
       ) : (
         <>
-          <header className="px-page pb-6 pt-8 md:pt-10">
+          <header className="flex flex-col gap-4 px-page pb-6 pt-6">
+            <AllProjects className="text-muted-ink hover:text-ink" />
             <p className="label text-accent-ink">
               Project {pad(index + 1)} / {pad(projects.length)}
             </p>
@@ -89,9 +98,13 @@ const Project = () => {
         ))}
       </div>
 
+      <nav aria-label="Projects" className="border-t border-line px-page pt-8">
+        <AllProjects className="text-muted-ink hover:text-ink" />
+      </nav>
+
       <Link
         to={`/portfolio/work/${next.slug}`}
-        className="group block border-t border-line px-page pb-20 pt-16 md:pb-[120px] md:pt-24"
+        className="group block px-page pb-20 pt-10 md:pb-[120px] md:pt-14"
       >
         <p className="label">Next project</p>
         <div className="mt-4 flex items-center justify-between gap-6">
