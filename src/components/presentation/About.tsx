@@ -17,17 +17,17 @@ const skills = [
 
 const About = () => {
   return (
-    <section id="about" className="min-h-screen py-32 md:py-40 bg-background">
+    <section id="about" className="py-20 md:py-28 bg-background">
       <div className="px-8 md:px-16 lg:px-32 max-w-7xl mx-auto">
-        <div className="mb-24">
+        <div className="mb-12 md:mb-16">
           <h2 className="font-serif text-6xl md:text-8xl font-light tracking-tight text-foreground mb-4">
             About
           </h2>
           <div className="w-20 h-px bg-border mt-8" />
         </div>
 
-        <div className="grid lg:grid-cols-12 gap-16 lg:gap-24 mb-24">
-          <div className="lg:col-span-5">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 mb-16">
+          <div className="lg:col-span-4">
             <img
               src={portrait}
               alt="Citlalli Villanueva in a long belted brown coat"
@@ -37,7 +37,7 @@ const About = () => {
           </div>
 
           {/* Main Bio */}
-          <div className="lg:col-span-7 space-y-8 font-sans text-lg md:text-xl text-foreground/70 leading-relaxed font-light">
+          <div className="lg:col-span-8 space-y-8 font-sans text-lg md:text-xl text-foreground/70 leading-relaxed font-light">
             <p className="text-2xl md:text-3xl leading-relaxed text-foreground/80 font-light">
               Fashion professional currently pursuing a Bachelor of Arts in
               Business and Technologies of Fashion at New York City College of
@@ -58,7 +58,7 @@ const About = () => {
         </div>
 
         {/* Skills Grid */}
-        <div className="mb-32">
+        <div className="mb-16">
           <h3 className="font-sans text-xs uppercase tracking-[0.3em] text-muted-foreground mb-8">
             Skills & Expertise
           </h3>
@@ -75,8 +75,8 @@ const About = () => {
         </div>
 
         {/* Education Section */}
-        <div className="pt-24 border-t border-border">
-          <h3 className="font-sans text-xs uppercase tracking-[0.3em] text-muted-foreground mb-12">
+        <div className="pt-12 border-t border-border">
+          <h3 className="font-sans text-xs uppercase tracking-[0.3em] text-muted-foreground mb-8">
             Education
           </h3>
           <div className="grid md:grid-cols-12 gap-12">

@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import stylistAssistantImg from "@/assets/stylist-assistant-1.jpeg";
 
 const experiences = [
   {
@@ -7,8 +6,7 @@ const experiences = [
     company: "Edgard Lopez Davila",
     location: "New York, NY",
     period: "Spring 2025",
-    description: "Supported lead stylists in curating and assembling high-fashion looks for photo shoots, fashion shows, and private clients. Managed garment sourcing and sample coordination with PR agencies and designer showrooms.",
-    image: stylistAssistantImg
+    description: "Supported lead stylists in curating and assembling high-fashion looks for photo shoots, fashion shows, and private clients. Managed garment sourcing and sample coordination with PR agencies and designer showrooms."
   },
   {
     title: "Executive Assistant Intern",
@@ -36,8 +34,7 @@ const experiences = [
 const Experience = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
   const [visibleCards, setVisibleCards] = useState<number[]>([]);
-  const [imageOpacity, setImageOpacity] = useState(1);
-
+  
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -57,37 +54,10 @@ const Experience = () => {
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      const images = document.querySelectorAll('.experience-image');
-      images.forEach((img) => {
-        const rect = img.getBoundingClientRect();
-        const windowHeight = window.innerHeight;
-        const imageCenter = rect.top + rect.height / 2;
-        
-        // Start fading when image center is at 60% of viewport, fully faded at 20%
-        const fadeStart = windowHeight * 0.6;
-        const fadeEnd = windowHeight * 0.15;
-        
-        if (imageCenter <= fadeStart && imageCenter >= fadeEnd) {
-          const opacity = (imageCenter - fadeEnd) / (fadeStart - fadeEnd);
-          (img as HTMLElement).style.opacity = String(Math.max(0, Math.min(1, opacity)));
-        } else if (imageCenter > fadeStart) {
-          (img as HTMLElement).style.opacity = '1';
-        } else {
-          (img as HTMLElement).style.opacity = '0';
-        }
-      });
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
   return (
-    <section id="experience" className="min-h-screen py-32 md:py-40 bg-background" ref={sectionRef}>
+    <section id="experience" className="py-20 md:py-28 bg-background" ref={sectionRef}>
       <div className="px-8 md:px-16 lg:px-32 max-w-7xl mx-auto">
-        <div className="mb-24">
+        <div className="mb-12 md:mb-16">
           <h2 className="font-serif text-6xl md:text-8xl font-light tracking-tight text-foreground mb-4">
             Work
           </h2>
@@ -99,7 +69,7 @@ const Experience = () => {
             <div 
               key={index}
               data-index={index}
-              className={`experience-item border-b border-border py-12 md:py-16 ${
+              className={`experience-item border-b border-border py-8 md:py-10 ${
                 visibleCards.includes(index) ? 'animate-reveal-up' : 'opacity-0'
               }`}
               style={{ animationDelay: `${index * 0.1}s` }}
@@ -131,19 +101,6 @@ const Experience = () => {
                 </div>
               </div>
               
-              {exp.image && (
-                <div className="mt-16 md:mt-24 flex justify-center">
-                  <img 
-                    src={exp.image} 
-                    alt={`${exp.title} at ${exp.company}`}
-                    className="experience-image w-full max-w-4xl h-auto object-cover transition-opacity duration-300 ease-out"
-                    style={{ 
-                      aspectRatio: '16/10',
-                      objectPosition: 'center top'
-                    }}
-                  />
-                </div>
-              )}
             </div>
           ))}
         </div>
