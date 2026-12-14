@@ -4,6 +4,8 @@ Site for citlallivillanueva.com:
 
 - `/` is the original one-page presentation (v1.0), with a link to the portfolio.
 - `/portfolio` is the portfolio built from the Figma mockup: work grid, a cursor-trail photo gallery,
+  project pages laid out like the original Squarespace portfolio (hero, masonry, carousels, videos;
+  see `src/data/project-blocks.ts`),
   `/portfolio/work/:slug` for each project, and `/portfolio/about` (About + Contact).
 - `/shop` is a coming-soon page for the KnittedbyCitlalli shop (links to Instagram)
   until the real store is built.
