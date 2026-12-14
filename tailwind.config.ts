@@ -23,11 +23,12 @@ export default {
         page: "clamp(1.25rem, 3.33vw, 3rem)",
       },
       colors: {
-        // Portfolio palette (Figma mockup). Contrast on paper: ink 16.9:1, muted-ink 4.9:1, accent-ink 4.7:1.
-        paper: "#F7F5F0",
-        ink: "#141414",
-        "muted-ink": "#6E6A64",
-        line: "#D9D6D1",
+        // Same palette as the presentation page at /. Contrast on paper: ink 16.7:1,
+        // muted-ink 4.6:1, accent 4.9:1.
+        paper: "#FBFAF9",
+        ink: "#1A1A1A",
+        "muted-ink": "#737373",
+        line: "#DDD9D5",
         taupe: "hsl(var(--taupe))",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -51,9 +52,9 @@ export default {
           foreground: "hsl(var(--muted-foreground))",
         },
         accent: {
-          // #E8492B is for large marks only (3.6:1); small text uses accent-ink.
-          DEFAULT: "#E8492B",
-          ink: "#C93A1F",
+          // Deep taupe: the presentation's taupe (#B0A69B, 2.3:1) darkened to pass AA as text.
+          DEFAULT: "#7A6B5C",
+          ink: "#7A6B5C",
           foreground: "#FFFFFF",
         },
         taupe: {
