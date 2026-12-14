@@ -22,7 +22,7 @@ const Hero = () => {
   return (
     <section 
       id="hero" 
-      className="h-screen flex items-center justify-center relative overflow-hidden bg-background"
+      className="min-h-screen flex items-center justify-center relative overflow-hidden bg-background pt-32 pb-16 md:pt-36"
       ref={heroRef}
     >
       <div className="text-center z-10 px-8 max-w-7xl mx-auto">
