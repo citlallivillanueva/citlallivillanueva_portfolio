@@ -60,10 +60,16 @@ const DropSignup = () => {
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
-    submit({ kind: "drop-signup", email: String(data.get("email")), name: String(data.get("name") || "") || undefined });
+    submit({
+      kind: "drop-signup",
+      email: String(data.get("email")),
+      name: String(data.get("name") || "") || undefined,
+      website: String(data.get("website") || ""),
+    });
   };
   return (
     <form onSubmit={onSubmit} className="space-y-6">
+      <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
       <div className="grid gap-6 sm:grid-cols-2">
         <Field label="Email">
           <input name="email" type="email" required autoComplete="email" placeholder="you@email.com" className={fieldClass} />
@@ -91,10 +97,12 @@ const CustomOrder = () => {
       email: String(data.get("email")),
       piece: String(data.get("piece")),
       details: String(data.get("details")),
+      website: String(data.get("website") || ""),
     });
   };
   return (
     <form onSubmit={onSubmit} className="space-y-6">
+      <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
       <div className="grid gap-6 sm:grid-cols-2">
         <Field label="Name">
           <input name="name" type="text" required autoComplete="name" placeholder="Your name" className={fieldClass} />
