@@ -1,15 +1,15 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { useScrollLock } from "@/hooks/use-scroll-lock";
 
 const Navigation = () => {
   const [menuOpen, setMenuOpen] = useState(false);
+  useScrollLock(menuOpen);
 
   const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
     setMenuOpen(false);
+    // Wait a frame so the scroll lock is released before scrolling.
+    requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }));
   };
 
   // "Who I Am" opens the portfolio bio page; the others scroll to sections on this page.
@@ -53,12 +53,14 @@ const Navigation = () => {
       </nav>
 
       {/* Full Screen Menu Overlay */}
-      <div 
-        className={`fixed inset-0 bg-background z-40 flex items-center justify-center transition-all duration-700 ${
+      <div
+        data-scroll-lock-allow
+        aria-hidden={!menuOpen}
+        className={`fixed inset-0 overflow-y-auto overscroll-contain bg-background z-40 flex justify-center transition-all duration-700 ${
           menuOpen ? 'opacity-100 visible' : 'opacity-0 invisible'
         }`}
       >
-        <div className="text-center space-y-8 px-8">
+        <div className="my-auto text-center space-y-8 px-8 py-28">
           {menuItems.map((item, i) => {
             const className =
               "block font-serif text-6xl md:text-8xl lg:text-9xl font-light cursor-pointer hover:text-taupe transition-all duration-700 tracking-tight";

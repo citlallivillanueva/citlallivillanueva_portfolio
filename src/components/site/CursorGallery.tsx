@@ -84,6 +84,8 @@ const CursorGallery = () => {
 
   const onDown = (e: PointerEvent<HTMLDivElement>) => {
     if (e.pointerType !== "touch") return;
+    // A tap on a photo opens its project instead of adding another photo.
+    if (e.target instanceof Element && e.target.closest("a")) return;
     const p = position(e);
     spawn(p.x, p.y);
   };
@@ -94,7 +96,7 @@ const CursorGallery = () => {
     <section id="gallery" className="scroll-mt-14 border-t border-line px-page pb-24 pt-6 md:pb-[140px] md:pt-6">
       <div className="flex items-end justify-between pb-4">
         <h2 className="font-serif text-[clamp(2.5rem,3.9vw,3.5rem)] font-light italic leading-none">Gallery</h2>
-        <p className="label">{touch ? "(Tap anywhere)" : "(Move your cursor)"}</p>
+        <p className="label">{touch ? "(Tap a photo to open it)" : "(Move your cursor · click to open)"}</p>
       </div>
 
       <div
@@ -103,24 +105,30 @@ const CursorGallery = () => {
         onPointerDown={onDown}
         onPointerLeave={() => (last.current = null)}
         className="relative h-[calc(100svh-10rem)] min-h-[480px] overflow-hidden border border-line bg-paper"
-        aria-label="Photo gallery: move the cursor over this area to reveal photos from the projects"
-        role="img"
+        aria-label="Photo gallery: move the cursor over this area to reveal photos from the projects, click a photo to open its project"
+        role="group"
       >
         {trail.length === 0 && (
           <p className="pointer-events-none absolute inset-0 flex items-center justify-center font-serif text-[clamp(1.5rem,3vw,2.5rem)] font-light italic text-muted-ink">
             {touch ? "Tap to reveal the work" : "Move here to reveal the work"}
           </p>
         )}
-        {trail.map((s, i) => (
-          <img
-            key={s.id}
-            src={s.src}
-            alt=""
-            draggable={false}
-            className="cursor-gallery-img pointer-events-none absolute w-[48vw] max-w-[360px] -translate-x-1/2 -translate-y-1/2 select-none object-cover shadow-sm md:w-[27vw]"
-            style={{ left: s.x, top: s.y, zIndex: i }}
-          />
-        ))}
+        {trail.map((s, i) => {
+          const latest = i === trail.length - 1;
+          return (
+            <Link
+              key={s.id}
+              to={`/portfolio/work/${s.slug}`}
+              draggable={false}
+              aria-label={`Open ${s.title}`}
+              tabIndex={latest ? 0 : -1}
+              className="cursor-gallery-img absolute block w-[48vw] max-w-[360px] -translate-x-1/2 -translate-y-1/2 select-none shadow-sm md:w-[27vw]"
+              style={{ left: s.x, top: s.y, zIndex: i }}
+            >
+              <img src={s.src} alt="" draggable={false} className="h-full w-full object-cover" />
+            </Link>
+          );
+        })}
         {current && (
           <Link
             to={`/portfolio/work/${current.slug}`}
