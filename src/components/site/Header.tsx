@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import NavLinks from "./NavLinks";
+import { useScrollLock } from "@/hooks/use-scroll-lock";
 
 const Header = () => {
   const [open, setOpen] = useState(false);
@@ -8,12 +9,7 @@ const Header = () => {
 
   useEffect(() => setOpen(false), [location.pathname, location.hash]);
 
-  useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [open]);
+  useScrollLock(open);
 
   return (
     <header className="sticky top-0 z-40 bg-paper/60 backdrop-blur-sm opacity-0 animate-fade-in">
@@ -42,8 +38,9 @@ const Header = () => {
       {open && (
         <nav
           id="mobile-menu"
+          data-scroll-lock-allow
           aria-label="Main"
-          className="fixed inset-x-0 bottom-0 top-[48px] z-40 flex flex-col justify-between bg-paper px-page pb-10 pt-8 md:hidden"
+          className="fixed inset-x-0 bottom-0 top-[48px] z-40 flex flex-col justify-between overflow-y-auto overscroll-contain bg-paper px-page pb-10 pt-8 md:hidden"
         >
           <NavLinks
             className="flex flex-col gap-4 font-serif text-6xl font-light text-ink"
