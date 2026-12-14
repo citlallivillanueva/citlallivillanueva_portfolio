@@ -112,16 +112,3 @@
 .animate-reveal-up {
   animation: revealUp 0.9s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-  }
-}
