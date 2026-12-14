@@ -1,12 +1,6 @@
+import { Link } from "react-router-dom";
 import aboutPhoto from "@/assets/work/about.jpg";
 import usePageTitle from "@/hooks/use-page-title";
-
-const experience = [
-  { role: "Creator", where: "KnittedbyCitlalli" },
-  { role: "Styling Assistant", where: "Stylist Edgar López" },
-  { role: "Executive Assistant", where: "EASTEAM" },
-  { role: "Fashion Week Intern", where: "HAUS Incubator" },
-];
 
 const About = () => {
   usePageTitle("About");
@@ -29,12 +23,6 @@ const About = () => {
             them.
           </p>
           <p className="font-sans text-[17px] leading-normal">
-            From my roots in Business and Technologies of Fashion at CUNY to the fast-paced energy of NYFW
-            showrooms, I’ve developed a toolkit that blends meticulous styling with strategic marketing and PR.
-            I’m just as comfortable pinning a garment to perfection on-set as I am analyzing engagement metrics
-            for a global campaign.
-          </p>
-          <p className="font-sans text-[17px] leading-normal">
             Beyond the hustle of production, I’m a passionate advocate for slow fashion—a love I channel into my
             knitwear project, @knittedbycitlalli. I’m currently looking for my next full-time challenge in
             styling, marketing, or event production.
@@ -42,32 +30,17 @@ const About = () => {
         </div>
       </section>
 
-      <section className="px-page pb-20 md:pb-[120px]">
-        <div className="label flex justify-between pb-6">
-          <h2>(Experience)</h2>
-          <p>({String(experience.length).padStart(2, "0")})</p>
-        </div>
-        <ol>
-          {experience.map((item, i) => (
-            <li
-              key={item.role}
-              className="flex flex-col gap-2 border-t border-line py-6 md:flex-row md:items-center md:justify-between"
-            >
-              <div className="flex items-center gap-6 md:gap-10">
-                <span className="label">{String(i + 1).padStart(2, "0")}</span>
-                <span className="font-serif text-[clamp(2rem,3.6vw,3.25rem)] font-light leading-tight tracking-[-0.01em]">
-                  {item.role}
-                </span>
-              </div>
-              <span className="pl-12 font-sans text-[17px] text-muted-ink md:pl-0">{item.where}</span>
-            </li>
-          ))}
-        </ol>
-      </section>
-
       <section className="flex flex-col gap-3 border-t border-line px-page pb-20 pt-8 md:flex-row md:items-center md:justify-between md:pb-[120px]">
-        <h2 className="label">(Education)</h2>
-        <p className="font-sans text-xl font-medium">Business and Technologies of Fashion — CUNY</p>
+        <h2 className="label">(Experience)</h2>
+        <Link
+          to="/#experience"
+          className="group inline-flex items-center gap-3 font-sans text-xl font-medium transition-colors hover:text-accent-ink"
+        >
+          Full experience, education and skills
+          <span aria-hidden="true" className="font-mono transition-transform group-hover:translate-x-1">
+            →
+          </span>
+        </Link>
       </section>
 
       <section id="contact" className="scroll-mt-24 border-t border-line px-page pb-2 pt-8">
