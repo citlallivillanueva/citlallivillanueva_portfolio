@@ -37,5 +37,5 @@ To add a project, add its photos to `src/assets/work/` and a new entry to
 on their own.
 
 Fonts: Cormorant Garamond (titles), Archivo (text), IBM Plex Mono (labels).
-Accent `#E8492B` is for large marks; small text uses `accent-ink` `#C93A1F`
-so it passes WCAG AA contrast on the paper background.
+Colors match the presentation page at `/` (warm off-white, near-black, grey, taupe).
+The accent is a deep taupe `#7A6B5C` so it passes WCAG AA contrast as text.

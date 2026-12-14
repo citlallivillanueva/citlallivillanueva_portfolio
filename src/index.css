@@ -5,23 +5,23 @@
 @layer base {
   :root {
     /* Portfolio palette as HSL for the shadcn/ui tokens. */
-    --background: 43 27% 95%; /* #F7F5F0 paper */
-    --foreground: 0 0% 8%; /* #141414 ink */
-    --card: 43 27% 95%;
-    --card-foreground: 0 0% 8%;
-    --popover: 43 27% 95%;
-    --popover-foreground: 0 0% 8%;
-    --primary: 0 0% 8%;
-    --primary-foreground: 43 27% 95%;
-    --secondary: 36 9% 84%;
-    --secondary-foreground: 0 0% 8%;
-    --muted: 36 9% 84%;
-    --muted-foreground: 36 5% 41%; /* #6E6A64 */
+    --background: 30 25% 98%; /* #FBFAF9 paper */
+    --foreground: 0 0% 10%; /* #1A1A1A ink */
+    --card: 30 25% 98%;
+    --card-foreground: 0 0% 10%;
+    --popover: 30 25% 98%;
+    --popover-foreground: 0 0% 10%;
+    --primary: 0 0% 10%;
+    --primary-foreground: 30 25% 98%;
+    --secondary: 30 10% 92%;
+    --secondary-foreground: 0 0% 10%;
+    --muted: 30 10% 90%;
+    --muted-foreground: 0 0% 45%; /* #737373 */
     --destructive: 10 80% 51%;
     --destructive-foreground: 0 0% 100%;
-    --border: 36 9% 84%; /* #D9D6D1 line */
-    --input: 36 9% 84%;
-    --ring: 0 0% 8%;
+    --border: 30 10% 85%; /* #DDD9D5 line */
+    --input: 30 10% 85%;
+    --ring: 0 0% 10%;
     --radius: 0rem;
     --font-sans: "Archivo";
     --taupe: 30 12% 65%;
@@ -50,7 +50,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid #c93a1f;
+    outline: 2px solid #7a6b5c;
     outline-offset: 3px;
   }
 }
