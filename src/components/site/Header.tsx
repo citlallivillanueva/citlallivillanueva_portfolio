@@ -17,7 +17,7 @@ const Header = () => {
 
   return (
     <header className="sticky top-0 z-40 bg-paper/95 backdrop-blur-sm">
-      <div className="flex items-center justify-between px-page py-5 md:py-7">
+      <div className="flex items-center justify-between px-page py-3 md:py-4">
         <Link to="/portfolio" className="font-sans text-[15px] font-semibold text-accent-ink">
           Citlalli Villanueva
         </Link>
@@ -43,7 +43,7 @@ const Header = () => {
         <nav
           id="mobile-menu"
           aria-label="Main"
-          className="fixed inset-x-0 bottom-0 top-[64px] z-40 flex flex-col justify-between bg-paper px-page pb-10 pt-8 md:hidden"
+          className="fixed inset-x-0 bottom-0 top-[48px] z-40 flex flex-col justify-between bg-paper px-page pb-10 pt-8 md:hidden"
         >
           <NavLinks
             className="flex flex-col gap-4 font-serif text-6xl font-light text-ink"
