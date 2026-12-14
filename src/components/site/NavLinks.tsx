@@ -2,9 +2,10 @@ import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
 
 const links = [
-  { label: "Work", to: "/#work" },
-  { label: "About", to: "/about" },
-  { label: "Contact", to: "/about#contact" },
+  { label: "Home", to: "/" },
+  { label: "Work", to: "/portfolio#work" },
+  { label: "About", to: "/portfolio/about" },
+  { label: "Contact", to: "/portfolio/about#contact" },
 ];
 
 type NavLinksProps = {

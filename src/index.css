@@ -23,6 +23,18 @@
     --input: 36 9% 84%;
     --ring: 0 0% 8%;
     --radius: 0rem;
+    --font-sans: "Archivo";
+    --taupe: 30 12% 65%;
+  }
+
+  /* The presentation page at / keeps the look of the original site (v1.0). */
+  .presentation {
+    --background: 30 25% 98%;
+    --foreground: 0 0% 10%;
+    --muted-foreground: 0 0% 45%;
+    --border: 30 10% 85%;
+    --font-sans: "Inter";
+    @apply bg-background text-foreground;
   }
 
   * {
@@ -54,6 +66,51 @@
     @apply font-serif font-light leading-[0.9] tracking-[-0.03em] text-ink;
     font-size: clamp(3.75rem, 14.2vw, 13.75rem);
   }
+}
+
+/* Animations used by the presentation page. */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.animate-float {
+  animation: float 2s ease-in-out infinite;
+}
+
+.animate-reveal-up {
+  animation: revealUp 0.9s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {

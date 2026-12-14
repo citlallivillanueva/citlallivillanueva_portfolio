@@ -84,7 +84,7 @@ const Project = () => {
       </section>
 
       <Link
-        to={`/work/${next.slug}`}
+        to={`/portfolio/work/${next.slug}`}
         className="group block border-t border-line px-page pb-20 pt-16 md:pb-[120px] md:pt-24"
       >
         <p className="label">Next project</p>
