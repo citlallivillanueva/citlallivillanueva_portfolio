@@ -102,7 +102,7 @@ const CursorGallery = () => {
         onPointerMove={onMove}
         onPointerDown={onDown}
         onPointerLeave={() => (last.current = null)}
-        className="relative h-[70vh] min-h-[420px] overflow-hidden border border-line bg-paper"
+        className="relative h-[88vh] min-h-[560px] overflow-hidden border border-line bg-paper"
         aria-label="Photo gallery: move the cursor over this area to reveal photos from the projects"
         role="img"
       >

@@ -12,9 +12,10 @@ const Navigation = () => {
     setMenuOpen(false);
   };
 
-  const menuItems = [
+  // "Who I Am" opens the portfolio bio page; the others scroll to sections on this page.
+  const menuItems: { label: string; id?: string; to?: string }[] = [
     { label: "Work", id: "experience" },
-    { label: "About", id: "about" },
+    { label: "Who I Am", to: "/portfolio/about" },
     { label: "Contact", id: "contact" }
   ];
 
@@ -58,18 +59,20 @@ const Navigation = () => {
         }`}
       >
         <div className="text-center space-y-8 px-8">
-          {menuItems.map((item, i) => (
-            <div 
-              key={item.id}
-              onClick={() => scrollToSection(item.id)}
-              className="font-serif text-6xl md:text-8xl lg:text-9xl font-light cursor-pointer hover:text-taupe transition-all duration-700 tracking-tight"
-              style={{
-                animation: menuOpen ? `fadeInUp 0.8s ease-out ${i * 0.15}s both` : 'none'
-              }}
-            >
-              {item.label}
-            </div>
-          ))}
+          {menuItems.map((item, i) => {
+            const className =
+              "block font-serif text-6xl md:text-8xl lg:text-9xl font-light cursor-pointer hover:text-taupe transition-all duration-700 tracking-tight";
+            const style = { animation: menuOpen ? `fadeInUp 0.8s ease-out ${i * 0.15}s both` : 'none' };
+            return item.to ? (
+              <Link key={item.label} to={item.to} className={className} style={style}>
+                {item.label}
+              </Link>
+            ) : (
+              <div key={item.label} onClick={() => scrollToSection(item.id!)} className={className} style={style}>
+                {item.label}
+              </div>
+            );
+          })}
           <Link
             to="/portfolio"
             className="block font-serif text-6xl md:text-8xl lg:text-9xl font-light italic hover:text-taupe transition-all duration-700 tracking-tight"
