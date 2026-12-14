@@ -16,7 +16,7 @@ const Header = () => {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 bg-paper/95 backdrop-blur-sm">
+    <header className="sticky top-0 z-40 bg-paper/60 backdrop-blur-sm opacity-0 animate-fade-in">
       <div className="flex items-center justify-between px-page py-3 md:py-4">
         <Link to="/portfolio" className="font-sans text-[15px] font-semibold text-accent-ink">
           Citlalli Villanueva
