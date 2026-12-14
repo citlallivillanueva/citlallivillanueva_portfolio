@@ -91,8 +91,8 @@ const CursorGallery = () => {
   const current = trail[trail.length - 1];
 
   return (
-    <section id="gallery" className="scroll-mt-24 border-t border-line px-page pb-24 pt-12 md:pb-[140px] md:pt-[72px]">
-      <div className="flex items-end justify-between pb-7">
+    <section id="gallery" className="scroll-mt-14 border-t border-line px-page pb-24 pt-6 md:pb-[140px] md:pt-6">
+      <div className="flex items-end justify-between pb-4">
         <h2 className="font-serif text-[clamp(2.5rem,3.9vw,3.5rem)] font-light italic leading-none">Gallery</h2>
         <p className="label">{touch ? "(Tap anywhere)" : "(Move your cursor)"}</p>
       </div>
@@ -102,7 +102,7 @@ const CursorGallery = () => {
         onPointerMove={onMove}
         onPointerDown={onDown}
         onPointerLeave={() => (last.current = null)}
-        className="relative h-[88vh] min-h-[560px] overflow-hidden border border-line bg-paper"
+        className="relative h-[calc(100svh-10rem)] min-h-[480px] overflow-hidden border border-line bg-paper"
         aria-label="Photo gallery: move the cursor over this area to reveal photos from the projects"
         role="img"
       >
@@ -117,7 +117,7 @@ const CursorGallery = () => {
             src={s.src}
             alt=""
             draggable={false}
-            className="cursor-gallery-img pointer-events-none absolute w-[38vw] max-w-[260px] -translate-x-1/2 -translate-y-1/2 select-none object-cover shadow-sm md:w-[22vw]"
+            className="cursor-gallery-img pointer-events-none absolute w-[48vw] max-w-[360px] -translate-x-1/2 -translate-y-1/2 select-none object-cover shadow-sm md:w-[27vw]"
             style={{ left: s.x, top: s.y, zIndex: i }}
           />
         ))}
