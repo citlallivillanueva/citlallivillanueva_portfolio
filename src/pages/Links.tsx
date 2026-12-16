@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Instagram, Linkedin, Mail } from "lucide-react";
+import { ArrowUpRight, Instagram } from "lucide-react";
 import usePageTitle from "@/hooks/use-page-title";
 import portrait from "@/assets/work/who-i-am.jpg";
 import { contact } from "@/data/projects";
@@ -12,28 +12,17 @@ const TikTok = ({ size = 18 }: { size?: number }) => (
   </svg>
 );
 
-const Pinterest = ({ size = 18 }: { size?: number }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <path d="M12 2a10 10 0 0 0-3.64 19.31c-.09-.79-.17-2 .03-2.86l1.18-5s-.3-.6-.3-1.49c0-1.4.81-2.44 1.82-2.44.86 0 1.27.64 1.27 1.41 0 .86-.55 2.15-.83 3.34-.24 1 .5 1.81 1.48 1.81 1.78 0 3.15-1.88 3.15-4.59 0-2.4-1.73-4.08-4.19-4.08-2.85 0-4.53 2.14-4.53 4.35 0 .86.33 1.79.75 2.29a.3.3 0 0 1 .07.29l-.28 1.13c-.04.18-.15.22-.34.13-1.25-.58-2.03-2.41-2.03-3.88 0-3.16 2.3-6.06 6.62-6.06 3.47 0 6.17 2.48 6.17 5.79 0 3.45-2.18 6.23-5.2 6.23-1.02 0-1.97-.53-2.3-1.15l-.62 2.38c-.23.87-.84 1.96-1.25 2.62A10 10 0 1 0 12 2Z" />
-  </svg>
-);
-
 type LinkItem = { label: string; note: string; href: string; internal?: boolean; primary?: boolean };
 
+// Same buttons as the old Linktree: the Depop shop and Pinterest.
 const LINKS: LinkItem[] = [
-  { label: "Shop", note: "Limited drops & custom orders", href: "/shop", internal: true, primary: true },
-  { label: "Depop", note: "Pieces available now", href: "https://depop.com/knittedbycitlalli" },
-  { label: "Portfolio", note: "Styling, brand & creative work", href: "/portfolio", internal: true },
+  { label: "Shop on Depop", note: "Hand knit pieces available now", href: "https://depop.com/knittedbycitlalli", primary: true },
   { label: "Pinterest", note: "Moodboards & inspiration", href: "https://pin.it/5osVFBwCY" },
-  { label: "Who I Am", note: "About Citlalli", href: "/portfolio/about", internal: true },
 ];
 
 const SOCIALS: { label: string; href: string; icon: ReactNode }[] = [
   { label: "Instagram", href: contact.instagram, icon: <Instagram size={18} strokeWidth={1.5} /> },
   { label: "TikTok", href: "https://tiktok.com/@knittedbycitlalli", icon: <TikTok /> },
-  { label: "Pinterest", href: "https://pin.it/5osVFBwCY", icon: <Pinterest /> },
-  { label: "LinkedIn", href: contact.linkedin, icon: <Linkedin size={18} strokeWidth={1.5} /> },
-  { label: "Email", href: `mailto:${contact.email}`, icon: <Mail size={18} strokeWidth={1.5} /> },
 ];
 
 const rowClass = (primary?: boolean) =>
@@ -87,7 +76,7 @@ const Links = () => {
           className="mt-4 font-sans text-base font-light text-foreground/60 opacity-0 animate-fade-in"
           style={{ animationDelay: "0.3s" }}
         >
-          Hand knit pieces from NYC.
+          Hand knit products from NYC.
         </p>
 
         <ul className="mt-10 flex w-full flex-col gap-3">
